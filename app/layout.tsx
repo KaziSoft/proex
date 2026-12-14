@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ProEx",
+  title: "ProEx-Web and Software Development Company in Bangladesh",
   description: "Web and Software Development Company in Bangladesh",
 };
 
