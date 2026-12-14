@@ -1,0 +1,251 @@
+/* ---------- Pricing.module.css ----------
+   Self-contained: nothing here depends on the Navbar or Carousel files.
+   - toggle: a purple thumb slides between "Websites" and "Apps & software"
+   - cards: rise in one by one (on scroll, and again when you switch type)
+   - checks: pop in after their card lands
+   - buttons: the same diamond-fill hover as the rest of the site */
+
+.root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Toggle ---------- */
+
+.thumb {
+  position: absolute;
+  top: 0.25rem;
+  bottom: 0.25rem;
+  left: 0.25rem;
+  width: calc(50% - 0.25rem);
+  border-radius: 9999px;
+  background: var(--color-purple-700, #7e22ce);
+  box-shadow: 0 4px 10px -2px rgb(126 34 206 / 0.4);
+  transition: transform 0.45s var(--ease-out);
+}
+
+.toggleApps .thumb {
+  transform: translateX(100%);
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+  transition:
+    translate 0.35s var(--ease-out),
+    box-shadow 0.35s;
+}
+
+.card:hover {
+  translate: 0 -6px;
+  box-shadow: 0 24px 40px -16px rgb(88 28 135 / 0.35);
+}
+
+/* The featured plan stands a little taller on wide screens */
+@media (min-width: 1024px) {
+  .popular {
+    z-index: 1;
+    scale: 1.04;
+  }
+}
+
+/* Hidden until the grid scrolls into view (JS adds .armed only when the grid
+   starts below the fold, so with no JS the cards are simply visible) */
+.armed .card {
+  opacity: 0;
+  translate: 0 32px;
+}
+
+.enter {
+  animation: cardIn 0.8s var(--ease-out) backwards;
+  animation-delay: calc(var(--c, 0) * 0.12s);
+}
+
+.enter .check {
+  animation: pop 0.45s var(--ease-out) backwards;
+  animation-delay: calc(0.55s + var(--c, 0) * 0.12s + var(--i, 0) * 0.07s);
+}
+
+/* ---------- Buttons: diamond fill (same effect as navbar and carousel) ---------- */
+
+@property --pricing-diamond {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+.cta {
+  --cta-diamond-max: 12rem;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  overflow: hidden;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--cta-base);
+  border-radius: 9999px;
+  background: var(--cta-base);
+  color: var(--cta-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color 0.26s linear,
+    scale 0.3s,
+    box-shadow 0.3s;
+}
+
+/* On a white card: purple pill, white diamond, purple text on hover */
+.ctaSolid {
+  --cta-base: var(--color-purple-700, #7e22ce);
+  --cta-ink: #fff;
+  --cta-fill: #fff;
+  --cta-hover-ink: var(--color-purple-700, #7e22ce);
+}
+
+/* On the purple featured card: white pill, deep-purple diamond, white text on hover */
+.ctaLight {
+  --cta-base: #fff;
+  --cta-ink: var(--color-purple-700, #7e22ce);
+  --cta-fill: var(--color-purple-900, #581c87);
+  --cta-hover-ink: #fff;
+}
+
+/* Larger, auto-width variant for the bottom CTA panel (use with .ctaLight) */
+.ctaLg {
+  --cta-diamond-max: 9rem;
+  display: inline-flex;
+  width: auto;
+  padding: 0.8rem 2rem;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+.cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--cta-fill);
+  --pricing-diamond: 0px;
+  clip-path: polygon(
+    calc(50% - var(--pricing-diamond)) 50%,
+    50% calc(50% - var(--pricing-diamond)),
+    calc(50% + var(--pricing-diamond)) 50%,
+    50% calc(50% + var(--pricing-diamond))
+  );
+  transition: --pricing-diamond 0.26s linear;
+}
+
+.cta:hover,
+.cta:focus-visible {
+  color: var(--cta-hover-ink);
+  scale: 1.03;
+  box-shadow:
+    0 10px 15px -3px rgb(0 0 0 / 0.15),
+    0 4px 6px -4px rgb(0 0 0 / 0.15);
+}
+
+.cta:hover::before,
+.cta:focus-visible::before {
+  --pricing-diamond: var(--cta-diamond-max);
+}
+
+.cta:focus-visible {
+  outline: 2px solid var(--color-purple-700, #7e22ce);
+  outline-offset: 3px;
+}
+
+.ctaLight:focus-visible {
+  outline-color: #fff;
+}
+
+/* ---------- CTA panel (same look as the carousel slides) ----------
+   Named .ctaPanel because .cta above is the plan-card button. */
+
+.ctaPanel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      55% 90% at 85% 0%,
+      color-mix(in oklab, var(--color-purple-500, #a855f7) 55%, transparent) 0%,
+      transparent 65%
+    ),
+    linear-gradient(
+      135deg,
+      var(--color-purple-800, #6b21a8) 0%,
+      var(--color-purple-950, #3b0764) 100%
+    );
+}
+
+.ctaPanel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 70% 40%, #000 0%, transparent 72%);
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    translate: 0 32px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .armed .card {
+    opacity: 1;
+    translate: none;
+  }
+
+  .enter,
+  .enter .check {
+    animation: none;
+  }
+
+  .thumb,
+  .card,
+  .cta,
+  .cta::before {
+    transition-duration: 0.01ms;
+  }
+
+  .card:hover {
+    translate: 0 0;
+  }
+
+  .cta:hover,
+  .cta:focus-visible {
+    scale: 1;
+  }
+}

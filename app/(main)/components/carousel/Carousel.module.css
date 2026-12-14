@@ -1,0 +1,394 @@
+/* ---------- Carousel.module.css ----------
+   Signature move: the next slide opens from the center as a growing diamond,
+   the same shape as the "Start a project" button hover. Then the text and the
+   visual build in one after another.
+
+   Timing is kept in one place:
+   --reveal  how long the diamond takes (keep in sync with TRANSITION_MS in Carousel.tsx)
+   --ease-*  one soft-landing curve for movement, one symmetric curve for the wipe */
+
+.root {
+  --reveal: 0.95s;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-wipe: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.viewport {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y; /* vertical scroll still works; horizontal swipes go to the carousel */
+}
+
+/* ---------- Slides ---------- */
+
+.slide {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  visibility: hidden;
+  background:
+    radial-gradient(
+      55% 75% at var(--gx) var(--gy),
+      color-mix(in oklab, var(--color-purple-500, #a855f7) 55%, transparent) 0%,
+      transparent 65%
+    ),
+    linear-gradient(
+      135deg,
+      var(--color-purple-800, #6b21a8) 0%,
+      var(--color-purple-950, #3b0764) 100%
+    );
+}
+
+/* Faint grid, fading out toward the edges */
+.slide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 70% 40%, #000 0%, transparent 72%);
+}
+
+/* Each slide moves the glow somewhere else */
+.v0 {
+  --gx: 85%;
+  --gy: 15%;
+}
+.v1 {
+  --gx: 12%;
+  --gy: 95%;
+}
+.v2 {
+  --gx: 75%;
+  --gy: 105%;
+}
+
+.active {
+  z-index: 2;
+  visibility: visible;
+}
+
+.prev {
+  z-index: 1;
+  visibility: visible;
+  pointer-events: none;
+}
+
+/* The diamond reveal only runs after the first change, so the page doesn't
+   open with a wipe. */
+.moved .active {
+  animation: reveal var(--reveal) var(--ease-wipe) both;
+}
+
+/* The slide underneath eases back and drifts away while it is covered */
+.moved .prev {
+  animation: settle var(--reveal) var(--ease-wipe) both;
+}
+
+.moved .prev .inner {
+  animation: driftOut var(--reveal) var(--ease-wipe) both;
+}
+
+/* ---------- Content entrances (stagger comes from --i set in the TSX) ---------- */
+
+.active .item {
+  animation: riseIn 0.8s var(--ease-out) both;
+  animation-delay: calc(0.3s + var(--i, 0) * 0.09s);
+}
+
+.active .visual {
+  animation: slideInRight 0.9s var(--ease-out) 0.4s both;
+}
+
+/* Code lines draw in from the left */
+.active .grow {
+  transform-origin: left center;
+  animation: growX 0.7s var(--ease-out) both;
+  animation-delay: calc(0.7s + var(--i, 0) * 0.08s);
+}
+
+/* Cards and rows rise in one by one */
+.active .rise {
+  animation: riseIn 0.6s var(--ease-out) both;
+  animation-delay: calc(0.75s + var(--i, 0) * 0.12s);
+}
+
+/* ---------- "Start a project" button ----------
+   Same diamond-fill hover as the navbar button, copied here so the carousel
+   doesn't depend on where Navbar.module.css lives.
+   Rest: white pill, purple text. Hover/focus: a deep-purple diamond grows from
+   the center, the text turns white, and the button scales up. */
+@property --carousel-diamond {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+.cta {
+  --cta-base: #fff;
+  --cta-ink: var(--color-purple-700, #7e22ce);
+  --cta-fill: var(--color-purple-900, #581c87);
+  --cta-diamond-max: 7.25rem;
+
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0.625rem 1.5rem;
+  border: 2px solid var(--cta-base);
+  border-radius: 9999px;
+  background: var(--cta-base);
+  color: var(--cta-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color 0.26s linear,
+    scale 0.3s,
+    box-shadow 0.3s;
+}
+
+.cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--cta-fill);
+  --carousel-diamond: 0px;
+  clip-path: polygon(
+    calc(50% - var(--carousel-diamond)) 50%,
+    50% calc(50% - var(--carousel-diamond)),
+    calc(50% + var(--carousel-diamond)) 50%,
+    50% calc(50% + var(--carousel-diamond))
+  );
+  transition: --carousel-diamond 0.26s linear;
+}
+
+.cta:hover,
+.cta:focus-visible {
+  color: #fff;
+  scale: 1.05;
+  box-shadow:
+    0 10px 15px -3px rgb(0 0 0 / 0.2),
+    0 4px 6px -4px rgb(0 0 0 / 0.2);
+}
+
+.cta:hover::before,
+.cta:focus-visible::before {
+  --carousel-diamond: var(--cta-diamond-max);
+}
+
+.cta:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ---------- Secondary CTA ("Explore ...") ---------- */
+
+.secondaryCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.08);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color 0.25s var(--ease-out),
+    border-color 0.25s var(--ease-out),
+    transform 0.25s var(--ease-out);
+}
+
+.secondaryCta:hover,
+.secondaryCta:focus-visible {
+  background: rgb(255 255 255 / 0.18);
+  border-color: rgb(255 255 255 / 0.65);
+}
+
+.secondaryCta svg {
+  transition: transform 0.25s var(--ease-out);
+}
+
+.secondaryCta:hover svg,
+.secondaryCta:focus-visible svg {
+  transform: translateX(4px);
+}
+
+.secondaryCta:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ---------- Progress indicator ----------
+   Integrated into glassmorphic pill tabs; the bar's animationend moves to
+   the next slide, so pausing the animation pauses autoplay with no timers
+   to keep in sync. */
+
+.tab {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.15);
+  background: rgb(255 255 255 / 0.06);
+  backdrop-filter: blur(8px);
+  transition:
+    width 0.45s var(--ease-out),
+    background-color 0.3s var(--ease-out),
+    border-color 0.3s var(--ease-out);
+}
+
+.tab:hover {
+  background: rgb(255 255 255 / 0.12);
+  border-color: rgb(255 255 255 / 0.3);
+}
+
+.tabActive {
+  border-color: rgb(255 255 255 / 0.4);
+  background: rgb(255 255 255 / 0.16);
+}
+
+.track {
+  position: absolute;
+  inset-x: 0;
+  bottom: 0;
+  display: block;
+  height: 3px;
+  background: rgb(255 255 255 / 0.15);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-purple-200, #e9d5ff), #fff);
+  box-shadow: 0 0 10px rgb(255 255 255 / 0.8);
+  transform-origin: left center;
+  animation: progress var(--interval, 6000ms) linear forwards;
+}
+
+.paused .fill {
+  animation-play-state: paused;
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes reveal {
+  from {
+    clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%);
+  }
+  to {
+    /* corners sit outside the box so the diamond fully covers it */
+    clip-path: polygon(50% -60%, 160% 50%, 50% 160%, -60% 50%);
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes driftOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0.35;
+    transform: translateX(-48px);
+  }
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(56px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes growX {
+  from {
+    opacity: 0.2;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- Reduced motion: slides swap instantly, nothing moves ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .moved .active,
+  .moved .prev,
+  .moved .prev .inner,
+  .active .item,
+  .active .visual,
+  .active .grow,
+  .active .rise {
+    animation: none;
+  }
+
+  .fill {
+    animation: none;
+    transform: scaleX(1);
+  }
+
+  .cta,
+  .cta::before,
+  .secondaryCta,
+  .secondaryCta svg,
+  .tab {
+    transition-duration: 0.01ms;
+  }
+
+  .cta:hover,
+  .cta:focus-visible {
+    scale: 1;
+  }
+
+  .secondaryCta:hover svg,
+  .secondaryCta:focus-visible svg {
+    transform: none;
+  }
+}

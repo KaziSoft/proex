@@ -1,0 +1,250 @@
+/* ---------- About.module.css ----------
+   Cards, step line, avatars, plus the same diamond-fill button and CTA panel
+   used in Services and Portfolio. */
+@property --btn-diamond {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+  height: 100%;
+  border-radius: 1rem;
+  background: #fff;
+  border: 1px solid var(--color-purple-100, #f3e8ff);
+  box-shadow: 0 1px 2px rgb(59 7 100 / 0.06);
+  transition:
+    translate 0.3s,
+    box-shadow 0.3s,
+    border-color 0.3s;
+}
+.card:hover {
+  translate: 0 -4px;
+  border-color: var(--color-purple-300, #d8b4fe);
+  box-shadow:
+    0 20px 25px -5px rgb(88 28 135 / 0.18),
+    0 8px 10px -6px rgb(88 28 135 / 0.12);
+}
+
+.icon {
+  display: grid;
+  height: 3rem;
+  width: 3rem;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: var(--color-purple-50, #faf5ff);
+  color: var(--color-purple-700, #7e22ce);
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+.card:hover .icon {
+  background: var(--color-purple-700, #7e22ce);
+  color: #fff;
+}
+
+/* ---------- Stats ---------- */
+
+.stat {
+  border-radius: 1rem;
+  background: var(--color-purple-50, #faf5ff);
+  padding: 1.5rem;
+}
+
+/* ---------- Process steps ---------- */
+
+.step {
+  position: relative;
+}
+/* Connecting line between steps on large screens */
+@media (min-width: 1024px) {
+  .step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 1.5rem;
+    left: calc(3rem + 1rem);
+    right: -1.5rem;
+    height: 2px;
+    background: repeating-linear-gradient(
+      to right,
+      var(--color-purple-300, #d8b4fe) 0 6px,
+      transparent 6px 12px
+    );
+  }
+}
+.stepNumber {
+  display: grid;
+  height: 3rem;
+  width: 3rem;
+  place-items: center;
+  border-radius: 9999px;
+  background: var(--color-purple-700, #7e22ce);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 0 0 6px var(--color-purple-100, #f3e8ff);
+}
+
+/* ---------- Team avatars (generated, replace with photos) ---------- */
+
+.avatar {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 1rem;
+  color: #fff;
+  font-size: 3rem;
+  font-weight: 700;
+  background:
+    radial-gradient(
+      60% 80% at var(--gx, 80%) var(--gy, 20%),
+      color-mix(in oklab, var(--color-purple-500, #a855f7) 60%, transparent) 0%,
+      transparent 65%
+    ),
+    linear-gradient(
+      135deg,
+      var(--color-purple-800, #6b21a8) 0%,
+      var(--color-purple-950, #3b0764) 100%
+    );
+}
+.avatar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse at 70% 40%, #000 0%, transparent 75%);
+}
+.a0 { --gx: 85%; --gy: 15%; }
+.a1 { --gx: 15%; --gy: 85%; }
+.a2 { --gx: 50%; --gy: 0%; }
+.a3 { --gx: 90%; --gy: 90%; }
+
+/* ---------- Diamond button (same as Navbar / Services) ---------- */
+
+.button {
+  --btn-base: #fff;
+  --btn-ink: var(--color-purple-700, #7e22ce);
+  --btn-fill: var(--color-purple-900, #581c87);
+  --btn-diamond-max: 9rem;
+
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  overflow: hidden;
+  padding: 0.8rem 2rem;
+  border: 2px solid var(--btn-base);
+  border-radius: 9999px;
+  background: var(--btn-base);
+  color: var(--btn-ink);
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color 0.26s linear,
+    scale 0.3s,
+    box-shadow 0.3s;
+}
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--btn-fill);
+  --btn-diamond: 0px;
+  clip-path: polygon(
+    calc(50% - var(--btn-diamond)) 50%,
+    50% calc(50% - var(--btn-diamond)),
+    calc(50% + var(--btn-diamond)) 50%,
+    50% calc(50% + var(--btn-diamond))
+  );
+  transition: --btn-diamond 0.26s linear;
+}
+.button:hover,
+.button:focus-visible {
+  color: #fff;
+  scale: 1.05;
+  box-shadow:
+    0 10px 15px -3px rgb(0 0 0 / 0.25),
+    0 4px 6px -4px rgb(0 0 0 / 0.25);
+}
+.button:hover::before,
+.button:focus-visible::before {
+  --btn-diamond: var(--btn-diamond-max);
+}
+.button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ---------- CTA panel ---------- */
+
+.cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      55% 90% at 85% 0%,
+      color-mix(in oklab, var(--color-purple-500, #a855f7) 55%, transparent) 0%,
+      transparent 65%
+    ),
+    linear-gradient(
+      135deg,
+      var(--color-purple-800, #6b21a8) 0%,
+      var(--color-purple-950, #3b0764) 100%
+    );
+}
+.cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 70% 40%, #000 0%, transparent 72%);
+}
+
+/* ---------- Entrance ---------- */
+
+.rise {
+  animation: rise 0.7s var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+@keyframes rise {
+  from { opacity: 0; translate: 0 1.25rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .icon,
+  .button,
+  .button::before {
+    transition-duration: 0.01ms;
+  }
+  .card:hover,
+  .button:hover,
+  .button:focus-visible {
+    translate: 0 0;
+    scale: 1;
+  }
+  .rise {
+    animation: none;
+  }
+}

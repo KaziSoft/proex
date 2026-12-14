@@ -1,0 +1,264 @@
+/* ---------- Portfolio.module.css ----------
+   Project cards with a cover (image, or a generated purple cover when no
+   image is set), filter pills, and the same diamond-fill button and CTA
+   panel as the Services section. */
+@property --btn-diamond {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* ---------- Filter pills ---------- */
+
+.pill {
+  border-radius: 9999px;
+  border: 1px solid var(--color-purple-200, #e9d5ff);
+  background: #fff;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-purple-700, #7e22ce);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.pill:hover {
+  border-color: var(--color-purple-700, #7e22ce);
+}
+.pill[aria-pressed='true'] {
+  background: var(--color-purple-700, #7e22ce);
+  border-color: var(--color-purple-700, #7e22ce);
+  color: #fff;
+}
+.pill:focus-visible {
+  outline: 2px solid var(--color-purple-700, #7e22ce);
+  outline-offset: 2px;
+}
+
+/* ---------- Card ---------- */
+
+.card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #fff;
+  border: 1px solid var(--color-purple-100, #f3e8ff);
+  box-shadow: 0 1px 2px rgb(59 7 100 / 0.06);
+  transition:
+    translate 0.3s,
+    box-shadow 0.3s;
+}
+.card:hover,
+.card:focus-within {
+  translate: 0 -4px;
+  box-shadow:
+    0 20px 25px -5px rgb(88 28 135 / 0.2),
+    0 8px 10px -6px rgb(88 28 135 / 0.15);
+}
+
+.cover {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--color-purple-950, #3b0764);
+}
+.coverInner {
+  position: absolute;
+  inset: 0;
+  transition: scale 0.6s var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.card:hover .coverInner,
+.card:focus-within .coverInner {
+  scale: 1.06;
+}
+
+/* Generated cover: glow + grid, like the carousel slides */
+.generated {
+  background:
+    radial-gradient(
+      60% 80% at var(--gx, 80%) var(--gy, 20%),
+      color-mix(in oklab, var(--color-purple-500, #a855f7) 60%, transparent) 0%,
+      transparent 65%
+    ),
+    linear-gradient(
+      135deg,
+      var(--color-purple-800, #6b21a8) 0%,
+      var(--color-purple-950, #3b0764) 100%
+    );
+}
+.generated::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse at 70% 40%, #000 0%, transparent 75%);
+}
+.g0 { --gx: 85%; --gy: 15%; }
+.g1 { --gx: 15%; --gy: 85%; }
+.g2 { --gx: 50%; --gy: 0%; }
+
+.tag {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  z-index: 1;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.92);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-purple-700, #7e22ce);
+}
+
+/* ---------- Link inside card ---------- */
+
+.more {
+  color: var(--color-purple-700, #7e22ce);
+}
+.more:hover {
+  color: var(--color-purple-900, #581c87);
+}
+.arrow {
+  transition: translate 0.3s;
+}
+.more:hover .arrow,
+.more:focus-visible .arrow {
+  translate: 4px 0;
+}
+
+/* ---------- Diamond button (same as Navbar / Services) ---------- */
+
+.button {
+  --btn-base: #fff;
+  --btn-ink: var(--color-purple-700, #7e22ce);
+  --btn-fill: var(--color-purple-900, #581c87);
+  --btn-diamond-max: 9rem;
+
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  overflow: hidden;
+  padding: 0.8rem 2rem;
+  border: 2px solid var(--btn-base);
+  border-radius: 9999px;
+  background: var(--btn-base);
+  color: var(--btn-ink);
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color 0.26s linear,
+    scale 0.3s,
+    box-shadow 0.3s;
+}
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--btn-fill);
+  --btn-diamond: 0px;
+  clip-path: polygon(
+    calc(50% - var(--btn-diamond)) 50%,
+    50% calc(50% - var(--btn-diamond)),
+    calc(50% + var(--btn-diamond)) 50%,
+    50% calc(50% + var(--btn-diamond))
+  );
+  transition: --btn-diamond 0.26s linear;
+}
+.button:hover,
+.button:focus-visible {
+  color: #fff;
+  scale: 1.05;
+  box-shadow:
+    0 10px 15px -3px rgb(0 0 0 / 0.25),
+    0 4px 6px -4px rgb(0 0 0 / 0.25);
+}
+.button:hover::before,
+.button:focus-visible::before {
+  --btn-diamond: var(--btn-diamond-max);
+}
+.button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ---------- CTA panel ---------- */
+
+.cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      55% 90% at 85% 0%,
+      color-mix(in oklab, var(--color-purple-500, #a855f7) 55%, transparent) 0%,
+      transparent 65%
+    ),
+    linear-gradient(
+      135deg,
+      var(--color-purple-800, #6b21a8) 0%,
+      var(--color-purple-950, #3b0764) 100%
+    );
+}
+.cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 70% 40%, #000 0%, transparent 72%);
+}
+
+/* ---------- Entrance ---------- */
+
+.rise {
+  animation: rise 0.6s var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+@keyframes rise {
+  from { opacity: 0; translate: 0 1.25rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill,
+  .card,
+  .coverInner,
+  .arrow,
+  .button,
+  .button::before {
+    transition-duration: 0.01ms;
+  }
+  .card:hover,
+  .card:focus-within,
+  .card:hover .coverInner,
+  .card:focus-within .coverInner,
+  .more:hover .arrow,
+  .more:focus-visible .arrow,
+  .button:hover,
+  .button:focus-visible {
+    translate: 0 0;
+    scale: 1;
+  }
+  .rise {
+    animation: none;
+  }
+}

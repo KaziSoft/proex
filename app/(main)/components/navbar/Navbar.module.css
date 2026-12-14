@@ -1,0 +1,97 @@
+/* ---------- Navbar.module.css ----------
+   "Start a project" button — same diamond-fill effect as the Self Care button,
+   inverted for a purple-700 header.
+   Rest: white pill, purple-700 text.
+   Hover/focus: a deep-purple diamond grows from the center to fill the button,
+   the text turns white, and the button scales up with a shadow.
+   Leaving shrinks the diamond back. */
+@property --cta-diamond {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+.ctaButton {
+  --cta-base: #fff;
+  --cta-ink: var(--color-purple-700, #7e22ce); /* text at rest */
+  --cta-fill: var(--color-purple-900, #581c87); /* diamond color on hover */
+  --cta-diamond-max: 7.25rem;
+
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  overflow: hidden;
+  padding: 0.625rem 1.5rem;
+  border: 2px solid var(--cta-base);
+  border-radius: 9999px;
+  background: var(--cta-base);
+  color: var(--cta-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color 0.26s linear,
+    scale 0.3s,
+    box-shadow 0.3s;
+}
+
+/* Full-width variant (mobile menu): the diamond must reach the far corners. */
+.ctaButtonFull {
+  --cta-diamond-max: 14rem;
+  display: flex;
+  width: 100%;
+  padding-block: 0.875rem;
+  font-size: 1rem;
+}
+
+.ctaButton::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--cta-fill);
+  --cta-diamond: 0px;
+  clip-path: polygon(
+    calc(50% - var(--cta-diamond)) 50%,
+    50% calc(50% - var(--cta-diamond)),
+    calc(50% + var(--cta-diamond)) 50%,
+    50% calc(50% + var(--cta-diamond))
+  );
+  transition: --cta-diamond 0.26s linear;
+}
+
+.ctaButton:hover,
+.ctaButton:focus-visible {
+  color: #fff;
+  scale: 1.05;
+  box-shadow:
+    0 10px 15px -3px rgb(0 0 0 / 0.2),
+    0 4px 6px -4px rgb(0 0 0 / 0.2);
+}
+
+.ctaButton:hover::before,
+.ctaButton:focus-visible::before {
+  --cta-diamond: var(--cta-diamond-max);
+}
+
+.ctaButton:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ctaButton,
+  .ctaButton::before {
+    transition-duration: 0.01ms;
+  }
+
+  .ctaButton:hover,
+  .ctaButton:focus-visible {
+    scale: 1;
+  }
+}

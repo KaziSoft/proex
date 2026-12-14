@@ -1,0 +1,355 @@
+/* ---------- Support.module.css ----------
+   Cards, process line, FAQ, plus the same diamond-fill button and CTA panel
+   used on the other pages. */
+@property --btn-diamond {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+  height: 100%;
+  border-radius: 1rem;
+  background: #fff;
+  border: 1px solid var(--color-purple-100, #f3e8ff);
+  box-shadow: 0 1px 2px rgb(59 7 100 / 0.06);
+  transition:
+    translate 0.3s,
+    box-shadow 0.3s,
+    border-color 0.3s;
+}
+.card:hover {
+  translate: 0 -4px;
+  border-color: var(--color-purple-300, #d8b4fe);
+  box-shadow:
+    0 20px 25px -5px rgb(88 28 135 / 0.18),
+    0 8px 10px -6px rgb(88 28 135 / 0.12);
+}
+
+.icon {
+  display: grid;
+  height: 3rem;
+  width: 3rem;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: var(--color-purple-50, #faf5ff);
+  color: var(--color-purple-700, #7e22ce);
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+.card:hover .icon {
+  background: var(--color-purple-700, #7e22ce);
+  color: #fff;
+}
+
+/* ---------- Illustration ---------- */
+
+.figure {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  aspect-ratio: 3 / 4;
+  background: var(--color-purple-50, #faf5ff);
+  box-shadow:
+    0 25px 50px -12px rgb(88 28 135 / 0.3),
+    0 0 0 1px var(--color-purple-100, #f3e8ff);
+}
+
+/* ---------- Tech chips ---------- */
+
+.chip {
+  border-radius: 9999px;
+  border: 1px solid var(--color-purple-200, #e9d5ff);
+  background: #fff;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-purple-800, #6b21a8);
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.chip:hover {
+  background: var(--color-purple-700, #7e22ce);
+  border-color: var(--color-purple-700, #7e22ce);
+  color: #fff;
+}
+
+/* ---------- Process steps ---------- */
+
+.step {
+  position: relative;
+}
+@media (min-width: 1024px) {
+  .step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 1.5rem;
+    left: calc(3rem + 1rem);
+    right: -1.5rem;
+    height: 2px;
+    background: repeating-linear-gradient(
+      to right,
+      var(--color-purple-300, #d8b4fe) 0 6px,
+      transparent 6px 12px
+    );
+  }
+}
+.stepNumber {
+  display: grid;
+  height: 3rem;
+  width: 3rem;
+  place-items: center;
+  border-radius: 9999px;
+  background: var(--color-purple-700, #7e22ce);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 0 0 6px var(--color-purple-100, #f3e8ff);
+}
+
+/* ---------- FAQ (native <details>, no JS) ---------- */
+/* ---------- FAQ (video-inspired numbered cards) ---------- */
+
+.faq {
+  border-radius: 1rem;
+  border: 1px solid var(--color-purple-100, #f3e8ff);
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(59 7 100 / 0.04);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.faq:hover,
+.faq[open] {
+  border-color: var(--color-purple-300, #d8b4fe);
+  box-shadow: 0 8px 20px -10px rgb(88 28 135 / 0.14);
+}
+
+.faqSummary {
+  display: flex;
+  cursor: pointer;
+  list-style: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-radius: 1rem;
+  padding: 1.15rem 1.35rem;
+  font-weight: 600;
+  color: var(--color-gray-900, #111827);
+}
+.faqSummary::-webkit-details-marker {
+  display: none;
+}
+.faqSummary:focus-visible {
+  outline: 2px solid var(--color-purple-700, #7e22ce);
+  outline-offset: 2px;
+}
+
+.faqHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.faqIndex {
+  display: grid;
+  height: 2.25rem;
+  width: 2.25rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 0.5rem;
+  background: var(--color-purple-50, #faf5ff);
+  color: var(--color-purple-700, #7e22ce);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.faq:hover .faqIndex,
+.faq[open] .faqIndex {
+  background: var(--color-purple-700, #7e22ce);
+  color: #fff;
+}
+
+.faqQuestion {
+  line-height: 1.45;
+}
+
+.faqToggle {
+  display: grid;
+  height: 1.75rem;
+  width: 1.75rem;
+  flex-shrink: 0;
+  place-items: center;
+  color: var(--color-gray-700, #374151);
+  transition: color 0.2s;
+}
+.faq:hover .faqToggle,
+.faq[open] .faqToggle {
+  color: var(--color-purple-700, #7e22ce);
+}
+
+.faqVerticalBar {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 0.22s ease,
+    opacity 0.18s ease;
+}
+.faq[open] .faqVerticalBar {
+  transform: rotate(90deg) scale(0);
+  opacity: 0;
+}
+
+.faqAnswer {
+  padding: 0 1.35rem 1.35rem calc(1.35rem + 2.25rem + 1rem);
+  color: var(--color-gray-600, #4b5563);
+  line-height: 1.6;
+}
+
+@media (max-width: 639px) {
+  .faqSummary {
+    padding: 1rem 1.1rem;
+  }
+  .faqHeaderLeft {
+    gap: 0.75rem;
+  }
+  .faqAnswer {
+    padding: 0 1.1rem 1.15rem calc(1.1rem + 2.25rem + 0.75rem);
+  }
+}
+
+/* ---------- Diamond button (same as Navbar / Services) ---------- */
+
+.button {
+  --btn-base: #fff;
+  --btn-ink: var(--color-purple-700, #7e22ce);
+  --btn-fill: var(--color-purple-900, #581c87);
+  --btn-diamond-max: 9rem;
+
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  overflow: hidden;
+  padding: 0.8rem 2rem;
+  border: 2px solid var(--btn-edge, var(--btn-base));
+  border-radius: 9999px;
+  background: var(--btn-base);
+  color: var(--btn-ink);
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color 0.26s linear,
+    scale 0.3s,
+    box-shadow 0.3s;
+}
+.buttonOnLight {
+  /* white button on a white section: add a purple edge so it stays visible */
+  --btn-edge: var(--color-purple-700, #7e22ce);
+}
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--btn-fill);
+  --btn-diamond: 0px;
+  clip-path: polygon(
+    calc(50% - var(--btn-diamond)) 50%,
+    50% calc(50% - var(--btn-diamond)),
+    calc(50% + var(--btn-diamond)) 50%,
+    50% calc(50% + var(--btn-diamond))
+  );
+  transition: --btn-diamond 0.26s linear;
+}
+.button:hover,
+.button:focus-visible {
+  color: #fff;
+  scale: 1.05;
+  box-shadow:
+    0 10px 15px -3px rgb(0 0 0 / 0.25),
+    0 4px 6px -4px rgb(0 0 0 / 0.25);
+}
+.button:hover::before,
+.button:focus-visible::before {
+  --btn-diamond: var(--btn-diamond-max);
+}
+.button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ---------- CTA panel ---------- */
+
+.cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      55% 90% at 85% 0%,
+      color-mix(in oklab, var(--color-purple-500, #a855f7) 55%, transparent) 0%,
+      transparent 65%
+    ),
+    linear-gradient(
+      135deg,
+      var(--color-purple-800, #6b21a8) 0%,
+      var(--color-purple-950, #3b0764) 100%
+    );
+}
+.cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 70% 40%, #000 0%, transparent 72%);
+}
+
+/* ---------- Entrance ---------- */
+
+.rise {
+  animation: rise 0.7s var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+@keyframes rise {
+  from { opacity: 0; translate: 0 1.25rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .icon,
+  .chip,
+  .chevron,
+  .button,
+  .button::before {
+    transition-duration: 0.01ms;
+  }
+  .card:hover,
+  .button:hover,
+  .button:focus-visible {
+    translate: 0 0;
+    scale: 1;
+  }
+  .rise {
+    animation: none;
+  }
+}

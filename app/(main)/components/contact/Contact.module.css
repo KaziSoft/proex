@@ -1,0 +1,187 @@
+/* ---------- Contact.module.css ----------
+   Info cards, form fields, and the same diamond-fill button as the rest of
+   the site (here used for the form's submit button). */
+/* Percentage-based (not fixed rem) so the diamond always reaches the corners,
+   however wide the button is. 100% = just covers the whole button. */
+@property --btn-diamond {
+  syntax: '<length-percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+/* ---------- Info cards ---------- */
+
+.card {
+  height: 100%;
+  border-radius: 1rem;
+  background: #fff;
+  border: 1px solid var(--color-purple-100, #f3e8ff);
+  box-shadow: 0 1px 2px rgb(59 7 100 / 0.06);
+  transition:
+    translate 0.3s,
+    box-shadow 0.3s,
+    border-color 0.3s;
+}
+.card:hover,
+.card:focus-within {
+  translate: 0 -4px;
+  border-color: var(--color-purple-300, #d8b4fe);
+  box-shadow:
+    0 20px 25px -5px rgb(88 28 135 / 0.18),
+    0 8px 10px -6px rgb(88 28 135 / 0.12);
+}
+
+.icon {
+  display: grid;
+  height: 3rem;
+  width: 3rem;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: var(--color-purple-50, #faf5ff);
+  color: var(--color-purple-700, #7e22ce);
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+.card:hover .icon,
+.card:focus-within .icon {
+  background: var(--color-purple-700, #7e22ce);
+  color: #fff;
+}
+
+/* ---------- Form ---------- */
+
+.field {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-gray-300, #d1d5db);
+  background: #fff;
+  padding: 0.75rem 1rem;
+  font-size: 0.9375rem;
+  color: var(--color-gray-900, #111827);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.field::placeholder {
+  color: var(--color-gray-400, #9ca3af);
+}
+.field:hover {
+  border-color: var(--color-purple-300, #d8b4fe);
+}
+.field:focus-visible {
+  outline: none;
+  border-color: var(--color-purple-700, #7e22ce);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-purple-500, #a855f7) 35%, transparent);
+}
+
+/* ---------- Diamond button (same as Navbar / Services) ---------- */
+
+.button {
+  --btn-base: #fff;
+  --btn-ink: var(--color-purple-700, #7e22ce); /* text at rest */
+  --btn-fill: var(--color-purple-900, #581c87); /* diamond color on hover */
+  --btn-edge: var(--color-purple-700, #7e22ce); /* border: white-on-white would vanish on this light card */
+  --btn-diamond-max: 100%;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  overflow: hidden;
+  padding: 0.875rem 2rem;
+  border: 2px solid var(--btn-edge);
+  border-radius: 9999px;
+  background: var(--btn-base);
+  color: var(--btn-ink);
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 0.26s linear,
+    scale 0.3s,
+    box-shadow 0.3s;
+}
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--btn-fill);
+  --btn-diamond: 0%;
+  clip-path: polygon(
+    calc(50% - var(--btn-diamond)) 50%,
+    50% calc(50% - var(--btn-diamond)),
+    calc(50% + var(--btn-diamond)) 50%,
+    50% calc(50% + var(--btn-diamond))
+  );
+  transition: --btn-diamond 0.26s linear;
+}
+.button:hover:not(:disabled),
+.button:focus-visible {
+  color: #fff;
+  scale: 1.05;
+  box-shadow:
+    0 10px 15px -3px rgb(0 0 0 / 0.2),
+    0 4px 6px -4px rgb(0 0 0 / 0.2);
+}
+.button:hover:not(:disabled)::before,
+.button:focus-visible::before {
+  --btn-diamond: var(--btn-diamond-max);
+}
+.button:focus-visible {
+  outline: 2px solid var(--color-purple-700, #7e22ce);
+  outline-offset: 3px;
+}
+.button:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.spinner {
+  height: 1rem;
+  width: 1rem;
+  border-radius: 9999px;
+  border: 2px solid color-mix(in oklab, currentColor 30%, transparent);
+  border-top-color: currentColor;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  to { rotate: 360deg; }
+}
+
+/* ---------- Entrance ---------- */
+
+.rise {
+  animation: rise 0.7s var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+@keyframes rise {
+  from { opacity: 0; translate: 0 1.25rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .icon,
+  .field,
+  .button,
+  .button::before {
+    transition-duration: 0.01ms;
+  }
+  .card:hover,
+  .card:focus-within,
+  .button:hover,
+  .button:focus-visible {
+    translate: 0 0;
+    scale: 1;
+  }
+  .rise,
+  .spinner {
+    animation: none;
+  }
+}
