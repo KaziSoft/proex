@@ -43,7 +43,7 @@ const services: Service[] = [
 ];
 
 const mobileLinks = [
-  { label: "Portfolio", href: "/portfolio" },
+  { label: "Pricing", href: "/pricing" },
   { label: "About", href: "/about-us" },
   { label: "Contact", href: "/contact" },
 ];
