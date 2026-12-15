@@ -21,7 +21,7 @@ const defaultClients: ClientLogo[] = [
   { name: "MTL", logo: "/img/logos/logo-mango.png" },
   { name: "A1C", logo: "/img/logos/logo-a1c.png" },
   { name: "Raima Travel", logo: "/img/logos/logo-raima.jpeg" },
-  { name: "BAIL", logo: "/img/logos/logo-bail.png" },
+  { name: "BAIL", logo: "/img/logos/logo-bail.jpeg" },
 ];
 
 function LogoCard({ client }: { client: ClientLogo }) {
@@ -31,7 +31,7 @@ function LogoCard({ client }: { client: ClientLogo }) {
       alt={client.name}
       width={160}
       height={64}
-      className="h-16 w-auto max-w-[160px] object-contain"
+      className="h-16 w-auto max-w-40 object-contain"
     />
   ) : (
     <span className="px-4 text-center text-base font-semibold text-gray-800">
@@ -40,7 +40,7 @@ function LogoCard({ client }: { client: ClientLogo }) {
   );
 
   const className =
-    "flex h-[110px] w-[220px] shrink-0 items-center justify-center rounded-2xl border border-gray-200 bg-white shadow-[0_4px_14px_rgba(0,0,0,0.06)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(0,0,0,0.12)]";
+    "flex h-27.5 w-55 shrink-0 items-center justify-center rounded-2xl border border-gray-200 bg-white shadow-[0_4px_14px_rgba(0,0,0,0.06)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(0,0,0,0.12)]";
 
   return client.href ? (
     <a href={client.href} className={className} aria-label={client.name}>
