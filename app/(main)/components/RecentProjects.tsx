@@ -18,7 +18,7 @@ type RecentProjectsProps = {
 
 // Replace the logo paths with your own files in /public/logos
 const defaultClients: ClientLogo[] = [
-  { name: "SR Telecom Limited", logo: "/logos/sr-telecom.png" },
+  { name: "MTL", logo: "/img/logos/logo-mango.png" },
   { name: "Agno", logo: "/logos/agno.png" },
   { name: "Mango ICT Services Ltd", logo: "/logos/mango-ict.png" },
   { name: "Jibondhara Solutions", logo: "/logos/jibondhara.png" },
