@@ -19,15 +19,10 @@ type RecentProjectsProps = {
 // Replace the logo paths with your own files in /public/logos
 const defaultClients: ClientLogo[] = [
   { name: "MTL", logo: "/img/logos/logo-mango.png" },
-  { name: "Agno", logo: "/logos/agno.png" },
-  { name: "Mango ICT Services Ltd", logo: "/logos/mango-ict.png" },
-  { name: "Jibondhara Solutions", logo: "/logos/jibondhara.png" },
-  { name: "Cosmopolitan Communications Limited", logo: "/logos/cosmopolitan.png" },
-  { name: "Brilliant Connect", logo: "/logos/brilliant-connect.png" },
-  { name: "BTRC", logo: "/logos/btrc.png" },
-  { name: "Summit Communications Limited", logo: "/logos/summit.png" },
-  { name: "Bangla Telecom", logo: "/logos/bangla-telecom.png" },
-  { name: "Mir Telecom", logo: "/logos/mir-telecom.png" },
+  { name: "A1C", logo: "/img/logos/logo-a1c.png" },
+  { name: "Raima Travel", logo: "/img/logos/logo-raima.jpeg" },
+  { name: "BAIL", logo: "/img/logos/logo-bail.png" },
+  
 ];
 
 function LogoCard({ client }: { client: ClientLogo }) {
