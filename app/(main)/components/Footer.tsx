@@ -16,23 +16,23 @@ const LOGO_WIDTH = 120; // the image file's real pixel size (any size with the
 const LOGO_HEIGHT = 32; // same ratio works; the display height is set below)
 
 const services = [
-  { label: "Web Development", href: "/services/web-development" },
-  { label: "Mobile App Development", href: "/services/mobile-apps" },
-  { label: "Custom Software", href: "/services/custom-software" },
-  { label: "UI/UX Design", href: "/services/ui-ux-design" },
-  { label: "Cloud & DevOps", href: "/services/cloud-devops" },
-  { label: "Maintenance & Support", href: "/services/support" },
+  { label: "Web Development", href: "/web-development" },
+  { label: "Mobile App Development", href: "/mobile-apps" },
+  { label: "Custom Software", href: "/custom-software" },
+  { label: "UI/UX Design", href: "/ui-ux-design" },
+  { label: "Cloud & DevOps", href: "/cloud-devops" },
+  { label: "Maintenance & Support", href: "/support" },
 ];
 
 const company = [
   { label: "About", href: "/about" },
-  { label: "Portfolio", href: "/portfolio" },
+  { label: "Pricing", href: "/pricing" },
   { label: "Contact", href: "/contact" },
 ];
 
 const legal = [
-  { label: "Privacy Policy", href: "/privacy" },
-  { label: "Terms of Service", href: "/terms" },
+  { label: "Privacy Policy", href: "#" },
+  { label: "Terms of Service", href: "#" },
 ];
 
 type Social = { label: string; href: string; icon: ReactNode };
