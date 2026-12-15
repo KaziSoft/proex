@@ -1,172 +1,118 @@
-"use client";
-
 import Image from "next/image";
-import Link from "next/link";
-import { useState } from "react";
 
-export type Project = {
-  id: string;
-  client: string;
-  /** Path in /public, e.g. "/logos/acme.svg". The client name shows if omitted. */
+export type ClientLogo = {
+  name: string;
+  /** Path in /public, e.g. "/logos/agno.png". The name shows if omitted. */
   logo?: string;
-  title: string;
-  summary: string;
-  /** Path in /public, e.g. "/projects/acme.jpg" */
-  image?: string;
-  tags: string[];
-  year: number;
-  href: string;
+  /** Optional link, e.g. to the project page */
+  href?: string;
 };
 
 type RecentProjectsProps = {
-  projects?: Project[];
-  heading?: string;
+  clients?: ClientLogo[];
+  title?: string;
+  subtitle?: string;
+  /** Seconds each card takes to pass. Lower is faster. */
+  secondsPerLogo?: number;
 };
 
-// Sample data: replace with your own projects
-const sampleProjects: Project[] = [
-  {
-    id: "northwind",
-    client: "Northwind",
-    title: "E-commerce redesign",
-    summary: "A faster storefront with a simpler checkout flow.",
-    tags: ["Next.js", "Stripe", "Tailwind"],
-    year: 2026,
-    href: "/projects/northwind",
-  },
-  {
-    id: "lumen",
-    client: "Lumen Labs",
-    title: "Analytics dashboard",
-    summary: "Real-time reporting for product and marketing teams.",
-    tags: ["TypeScript", "Charts", "API"],
-    year: 2026,
-    href: "/projects/lumen",
-  },
-  {
-    id: "harbor",
-    client: "Harbor",
-    title: "Booking platform",
-    summary: "Online reservations with calendar sync and reminders.",
-    tags: ["React", "PostgreSQL"],
-    year: 2025,
-    href: "/projects/harbor",
-  },
-  {
-    id: "vertex",
-    client: "Vertex",
-    title: "Corporate website",
-    summary: "A content-managed site the client's team can update themselves.",
-    tags: ["Next.js", "CMS"],
-    year: 2025,
-    href: "/projects/vertex",
-  },
+// Replace the logo paths with your own files in /public/logos
+const defaultClients: ClientLogo[] = [
+  { name: "SR Telecom Limited", logo: "/logos/sr-telecom.png" },
+  { name: "Agno", logo: "/logos/agno.png" },
+  { name: "Mango ICT Services Ltd", logo: "/logos/mango-ict.png" },
+  { name: "Jibondhara Solutions", logo: "/logos/jibondhara.png" },
+  { name: "Cosmopolitan Communications Limited", logo: "/logos/cosmopolitan.png" },
+  { name: "Brilliant Connect", logo: "/logos/brilliant-connect.png" },
+  { name: "BTRC", logo: "/logos/btrc.png" },
+  { name: "Summit Communications Limited", logo: "/logos/summit.png" },
+  { name: "Bangla Telecom", logo: "/logos/bangla-telecom.png" },
+  { name: "Mir Telecom", logo: "/logos/mir-telecom.png" },
 ];
 
-export default function RecentProjects({
-  projects = sampleProjects,
-  heading = "Recent Projects",
-}: RecentProjectsProps) {
-  const [activeId, setActiveId] = useState(projects[0]?.id);
-  const active = projects.find((p) => p.id === activeId) ?? projects[0];
+function LogoCard({ client }: { client: ClientLogo }) {
+  const content = client.logo ? (
+    <Image
+      src={client.logo}
+      alt={client.name}
+      width={160}
+      height={64}
+      className="h-16 w-auto max-w-[160px] object-contain"
+    />
+  ) : (
+    <span className="px-4 text-center text-base font-semibold text-gray-800">
+      {client.name}
+    </span>
+  );
 
-  if (!active) return null;
+  const className =
+    "flex h-[110px] w-[220px] shrink-0 items-center justify-center rounded-2xl border border-gray-200 bg-white shadow-[0_4px_14px_rgba(0,0,0,0.06)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(0,0,0,0.12)]";
+
+  return client.href ? (
+    <a href={client.href} className={className} aria-label={client.name}>
+      {content}
+    </a>
+  ) : (
+    <div className={className}>{content}</div>
+  );
+}
+
+export default function RecentProjects({
+  clients = defaultClients,
+  title = "Our Recent Projects",
+  subtitle = "Trusted by leading companies",
+  secondsPerLogo = 8,
+}: RecentProjectsProps) {
+  if (clients.length === 0) return null;
+
+  const duration = `${clients.length * secondsPerLogo}s`;
 
   return (
-    <section className="mx-auto w-full max-w-6xl px-4 py-16">
-      <h2 className="text-center text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
-        {heading}
-      </h2>
-      <p className="mt-2 text-center text-gray-600 dark:text-gray-400">
-        Select a client to view the project.
-      </p>
+    <section className="w-full bg-white py-16">
+      <style>{`
+        @keyframes rp-marquee {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
+        }
+        .rp-track { animation: rp-marquee var(--rp-duration) linear infinite; }
+        .rp-marquee:hover .rp-track { animation-play-state: paused; }
+        @media (prefers-reduced-motion: reduce) {
+          .rp-track { animation: none; }
+        }
+      `}</style>
 
-      {/* Client logo selector */}
-      <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {projects.map((project) => {
-          const isActive = project.id === active.id;
+      <div className="mx-auto max-w-6xl px-4 text-center">
+        <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+          {title}
+        </h2>
+        {subtitle && <p className="mt-3 text-gray-600">{subtitle}</p>}
+      </div>
 
-          return (
-            <li key={project.id}>
-              <button
-                type="button"
-                onClick={() => setActiveId(project.id)}
-                aria-pressed={isActive}
-                aria-controls="project-preview"
-                className={`flex h-20 w-full items-center justify-center rounded-xl border px-4 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 ${
-                  isActive
-                    ? "border-indigo-600 bg-white shadow-md ring-1 ring-indigo-600"
-                    : "border-gray-200 bg-gray-50 opacity-70 grayscale hover:opacity-100 hover:grayscale-0"
-                }`}
-              >
-                {project.logo ? (
-                  <Image
-                    src={project.logo}
-                    alt={project.client}
-                    width={120}
-                    height={40}
-                    className="h-10 w-auto max-w-full object-contain"
-                  />
-                ) : (
-                  <span className="text-lg font-semibold text-gray-800">
-                    {project.client}
-                  </span>
-                )}
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-
-      {/* Selected project */}
-      <article
-        id="project-preview"
-        aria-live="polite"
-        className="mt-8 grid overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm md:grid-cols-2 dark:border-gray-800 dark:bg-gray-900"
+      {/* Edges fade out; padding leaves room for the hover lift and shadow */}
+      <div
+        className="rp-marquee mt-10 overflow-hidden py-6"
+        style={{
+          maskImage:
+            "linear-gradient(to right, transparent, #000 8%, #000 92%, transparent)",
+          WebkitMaskImage:
+            "linear-gradient(to right, transparent, #000 8%, #000 92%, transparent)",
+        }}
       >
-        <div className="relative aspect-video bg-gradient-to-br from-indigo-100 to-sky-100 md:aspect-auto md:min-h-80">
-          {active.image && (
-            <Image
-              key={active.id}
-              src={active.image}
-              alt={`${active.title} for ${active.client}`}
-              fill
-              sizes="(min-width: 768px) 50vw, 100vw"
-              className="object-cover"
-            />
-          )}
+        <div
+          className="rp-track flex w-max gap-6 pr-6"
+          style={{ "--rp-duration": duration } as React.CSSProperties}
+        >
+          {clients.map((client) => (
+            <LogoCard key={client.name} client={client} />
+          ))}
+          {/* Second copy makes the loop seamless */}
+          {clients.map((client) => (
+            <div key={`${client.name}-copy`} aria-hidden="true">
+              <LogoCard client={{ ...client, href: undefined }} />
+            </div>
+          ))}
         </div>
-
-        <div className="flex flex-col justify-center p-6 sm:p-10">
-          <p className="text-sm font-medium text-indigo-600 dark:text-indigo-400">
-            {active.client} · {active.year}
-          </p>
-          <h3 className="mt-2 text-2xl font-semibold text-gray-900 dark:text-white">
-            {active.title}
-          </h3>
-          <p className="mt-3 text-gray-600 dark:text-gray-300">
-            {active.summary}
-          </p>
-
-          <ul className="mt-5 flex flex-wrap gap-2">
-            {active.tags.map((tag) => (
-              <li
-                key={tag}
-                className="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-700 dark:bg-gray-800 dark:text-gray-300"
-              >
-                {tag}
-              </li>
-            ))}
-          </ul>
-
-          <Link
-            href={active.href}
-            className="mt-8 inline-flex w-fit items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500"
-          >
-            View project <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-      </article>
+      </div>
     </section>
   );
 }
