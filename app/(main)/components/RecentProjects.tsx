@@ -22,7 +22,6 @@ const defaultClients: ClientLogo[] = [
   { name: "A1C", logo: "/img/logos/logo-a1c.png" },
   { name: "Raima Travel", logo: "/img/logos/logo-raima.jpeg" },
   { name: "BAIL", logo: "/img/logos/logo-bail.png" },
-  
 ];
 
 function LogoCard({ client }: { client: ClientLogo }) {
